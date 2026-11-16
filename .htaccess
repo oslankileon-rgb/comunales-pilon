@@ -1,0 +1,6 @@
+# Configuración mínima para hosting compartido (ETECSA).
+# No se usan Options, Header, Expires, Deflate ni reglas de rewrite.
+# Las cabeceras de seguridad se envían desde PHP (includes/bootstrap.php)
+# y los directorios config/, includes/ y storage/ conservan su propio .htaccess.
+
+DirectoryIndex index.php

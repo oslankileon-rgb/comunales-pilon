@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Comunales Pilón">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b8a70"/>
+      <stop offset="1" stop-color="#08251f"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="15" fill="url(#g)"/>
+  <circle cx="47" cy="12" r="16" fill="none" stroke="#fffdf8" stroke-opacity=".16"/>
+  <text x="32" y="40" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="800" fill="#fffdf8">CP</text>
+  <path d="M24 46h16" stroke="#fffdf8" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="32" cy="52" r="2" fill="#f5c97e"/>
+</svg>
