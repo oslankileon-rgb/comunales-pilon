@@ -74,7 +74,15 @@ mysql -u root -p comunales_pilon < sql-instalacion-completa.sql
 
    Si ya tiene una instalación anterior con datos reales, **no** importe `sql-instalacion-completa.sql` (borra las tablas). Haga una copia de seguridad y ejecute en phpMyAdmin `sql/actualizar_plataforma.sql`; agrega los campos y tablas que necesita la versión actual sin eliminar los datos existentes.
 
-4. Configure las credenciales. Puede usar variables de entorno (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`) o crear `config/db.local.php` a partir del ejemplo:
+4. Configure las credenciales desde las variables de entorno del hosting o la nube. Se admite `DATABASE_URL` (por ejemplo, `mysql://usuario:contraseña@host:3306/nombre_base`) o variables separadas:
+
+   - `DB_HOST`, `DB_PORT`
+   - `DB_NAME` o `DB_DATABASE`
+   - `DB_USER` o `DB_USERNAME`
+   - `DB_PASS` o `DB_PASSWORD`
+   - `DB_CONNECTION` (`mysql` o `mariadb`, opcional)
+
+   Si se configuran a la vez, las variables separadas tienen prioridad sobre `DATABASE_URL`. Para MariaDB, `DATABASE_URL` también puede usar el esquema `mariadb://`. No escriba contraseñas en el repositorio. Si el hosting no permite variables de entorno, cree `config/db.local.php` a partir del ejemplo:
 
 ```bash
 cp config/db.local.example.php config/db.local.php
