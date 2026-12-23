@@ -18,11 +18,11 @@ function db(): PDO
     }
 
     $config = [
-        'host' => getenv('DB_HOST') !== false ? (string) getenv('DB_HOST') : '127.0.0.1',
-        'port' => getenv('DB_PORT') !== false ? (string) getenv('DB_PORT') : '3306',
-        'name' => getenv('DB_NAME') !== false ? (string) getenv('DB_NAME') : 'comunales_pilon',
-        'user' => getenv('DB_USER') !== false ? (string) getenv('DB_USER') : 'root',
-        'pass' => getenv('DB_PASS') !== false ? (string) getenv('DB_PASS') : '',
+        'host' => '127.0.0.1',
+        'port' => '3306',
+        'name' => 'comunales_pilon',
+        'user' => 'root',
+        'pass' => '',
     ];
 
     $localConfigFile = __DIR__ . '/db.local.php';
@@ -31,6 +31,49 @@ function db(): PDO
         if (is_array($localConfig)) {
             $config = array_merge($config, $localConfig);
         }
+    }
+
+    $databaseUrl = getenv('DATABASE_URL');
+    if (is_string($databaseUrl) && trim($databaseUrl) !== '') {
+        $url = parse_url(trim($databaseUrl));
+        if ($url === false
+            || !isset($url['scheme'], $url['host'], $url['path'])
+            || !in_array(strtolower($url['scheme']), ['mysql', 'mariadb'], true)
+            || trim($url['path'], '/') === '') {
+            throw new RuntimeException('DATABASE_URL must be a valid MySQL/MariaDB connection URL.');
+        }
+
+        $config = array_merge($config, [
+            'host' => $url['host'],
+            'port' => isset($url['port']) ? (string) $url['port'] : '3306',
+            'name' => rawurldecode(trim($url['path'], '/')),
+            'user' => isset($url['user']) ? rawurldecode($url['user']) : $config['user'],
+            'pass' => isset($url['pass']) ? rawurldecode($url['pass']) : $config['pass'],
+        ]);
+    }
+
+    $environmentVariables = [
+        'host' => ['DB_HOST'],
+        'port' => ['DB_PORT'],
+        'name' => ['DB_NAME', 'DB_DATABASE'],
+        'user' => ['DB_USER', 'DB_USERNAME'],
+        'pass' => ['DB_PASS', 'DB_PASSWORD'],
+    ];
+    foreach ($environmentVariables as $key => $names) {
+        foreach ($names as $name) {
+            $value = getenv($name);
+            if ($value !== false && $value !== '') {
+                $config[$key] = (string) $value;
+                break;
+            }
+        }
+    }
+
+    $connection = getenv('DB_CONNECTION');
+    if ($connection !== false
+        && $connection !== ''
+        && !in_array(strtolower((string) $connection), ['mysql', 'mariadb'], true)) {
+        throw new RuntimeException('DB_CONNECTION must be mysql or mariadb.');
     }
 
     $dsn = sprintf(
